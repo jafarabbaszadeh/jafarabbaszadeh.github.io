@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research - Jafar Abbaszadeh Chekan</title>
+<meta name="description" content="Jafar Abbaszadeh Chekan - sequential decision-making under uncertainty: online learning, bandit theory, reinforcement learning, optimization and control, with finite-time guarantees.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#9211;</text></svg>">
+</head>
+<body>
+
+<div class="masthead">
+  <div class="masthead-inner">
+    <a class="site-name" href="index.html">Jafar Abbaszadeh Chekan</a>
+    <nav>
+      <a href="index.html">About</a>
+      <a href="research.html" class="active">Research</a>
+      <a href="publications.html">Publications</a>
+      <a href="talks.html">Talks</a>
+      <a href="teaching.html">Teaching</a>
+    </nav>
+  </div>
+</div>
+
+<div class="page-wrap">
+
+  <aside class="sidebar">
+    <img class="avatar" src="assets/photo.png" onerror="this.style.display='none'" alt="Jafar Abbaszadeh Chekan">
+    <h3>Jafar Abbaszadeh Chekan</h3>
+    <p class="bio">Ph.D. in Aerospace Engineering, University of Illinois Urbana&ndash;Champaign</p>
+    <ul>
+      <li><span>Urbana, IL, USA</span></li>
+      <li><a href="mailto:jafar2@illinois.edu">Email</a></li>
+      <li><a href="https://scholar.google.com/citations?hl=en&amp;user=64oJ2a0AAAAJ&amp;view_op=list_works&amp;sortby=pubdate">Google Scholar</a></li>
+      <li><a href="https://www.linkedin.com/in/jafar-abbaszadeh">LinkedIn</a></li>
+      <li><a href="assets/cv.pdf">Curriculum Vitae</a></li>
+    </ul>
+  </aside>
+
+  <article class="page">
+    <h1>Research</h1>
+    <hr>
+
+    <p class="lead">
+      I study <b>sequential decision-making under uncertainty</b>: how an agent should learn
+      and act when the environment is initially unknown, actions affect both immediate
+      performance and future information, and decisions must be made before uncertainty has
+      been fully resolved.
+    </p>
+
+    <p>
+      Much of my work focuses on <b>dynamical environments</b>, where decisions influence the
+      future state of the system and therefore change the data available for subsequent
+      decisions. This creates a fundamental coupling between <b>learning, control, and
+      information acquisition</b>: an action is simultaneously a decision, an experiment, and a
+      perturbation of the future environment.
+    </p>
+
+    <p>My research asks three recurring questions:</p>
+    <ul>
+      <li><b>How should information be acquired while decisions are being made?</b><br>
+          Exploration changes the trajectory of the system, so learning cannot be separated
+          from acting.</li>
+      <li><b>What guarantees can be maintained throughout learning?</b><br>
+          I study finite-time and high-probability guarantees on regret, state evolution,
+          safety, and identification, including guarantees that hold uniformly over time.</li>
+      <li><b>What is the price of additional structure or reliability?</b><br>
+          Safety, robustness, switching constraints, and stronger pathwise guarantees restrict
+          exploration. I characterize how these requirements affect learning and
+          performance.</li>
+    </ul>
+
+    <p>
+      My work lies at the intersection of <b>online learning, bandit theory, reinforcement
+      learning, optimization, and control</b>, with a particular interest in problems where the
+      underlying uncertainty has dynamical structure.
+    </p>
+
+    <h2>Learning without a known horizon</h2>
+    <p>
+      A basic challenge in sequential decision-making is that the duration of interaction may
+      not be known in advance. Yet many learning algorithms calibrate exploration to a fixed
+      horizon <i>T</i>, so their behavior and guarantees depend explicitly on when the process
+      is assumed to stop.
+    </p>
+    <p>
+      I develop <b>any-time learning algorithms</b> whose exploration schedules do not require
+      a pre-specified horizon and whose guarantees hold simultaneously at every time. In linear
+      quadratic systems with unknown dynamics, this leads to algorithms with any-time regret
+      guarantees together with high-probability control of the system state.
+    </p>
+    <p>
+      The analysis also reveals a quantitative tradeoff between <b>exploration and state
+      growth</b>: reducing exploration more aggressively can improve state behavior while
+      changing the achievable regret rate. This gives a family of operating points rather than
+      a single learning rule.
+    </p>
+    <ul class="pubs">
+      <li>
+        <span class="t"><a href="https://arxiv.org/abs/2406.07746">Any-Time Regret-Guaranteed
+        Algorithm for Control of Linear Quadratic Systems</a></span>
+        With C. Langbort. Under revision at <i>Journal of Machine Learning Research</i>.
+      </li>
+    </ul>
+
+    <h2>Decision-making across changing regimes</h2>
+    <figure class="figure side">
+      <img src="assets/fig-regime-treatment.svg" width="129" height="68"
+           alt="A patient's state over time under therapies A, B and C. The switch from A to B comes too early and the state spikes above the safe range; the switch from B to C follows a long enough dwell and the state stays inside it.">
+      <figcaption>Personalized treatment: switching therapy too early pushes the patient's
+        state outside the safe range.</figcaption>
+    </figure>
+    <p>
+      Many sequential-decision problems involve multiple operating regimes rather than a single
+      stationary environment. Each regime may have its own unknown dynamics, while switching
+      between regimes can itself affect stability and performance.
+    </p>
+    <p>
+      I study learning in <b>switched dynamical systems</b>, where an agent must learn the
+      active dynamics while deciding how long to remain in a regime and when switching is safe.
+      The central difficulty is that switching changes both the system being controlled and the
+      information available for learning.
+    </p>
+    <p>
+      My work develops dwell-time and switching rules that combine learning with
+      high-probability state guarantees and sublinear regret. The analysis distinguishes
+      transitions according to their actual effect on stability, allowing performance
+      guarantees to depend on the structure of the switching sequence rather than simply on the
+      total number of switches.
+    </p>
+    <ul class="pubs">
+      <li>
+        <span class="t"><a href="https://doi.org/10.1109/TAC.2024.3440348">Learn and Control
+        while Switching: With Guaranteed Stability and Sublinear Regret</a></span>
+        With C. Langbort. <i>IEEE Transactions on Automatic Control</i>.
+      </li>
+      <li>
+        <span class="t"><a href="https://arxiv.org/abs/2606.22223">Regret-Guaranteed Safe
+        Switching with Minimum Cost: LQR Setting with Unknown Dynamics</a></span>
+        With S. R. Etesami and C. Langbort. Under review at <i>SIAM Journal on Control and
+        Optimization</i>.
+      </li>
+      <li>
+        <span class="t">Joint Stabilization and Regret Minimization through Switching in
+        Over-Actuated Systems</span>
+        With K. Azizzadenesheli and C. Langbort. <i>IFAC ROCOND</i>.
+      </li>
+    </ul>
+
+    <h2>Learning under uncertain constraints</h2>
+    <p>
+      In many decision problems, the feasible set is itself uncertain. The quantities
+      determining whether an action is safe or admissible may have to be learned from the same
+      observations generated while operating the system.
+    </p>
+    <p>
+      I study algorithms that learn these unknown quantities while maintaining high-probability
+      safety throughout the trajectory. This couples estimation and decision-making in a way
+      that rules out the usual separation between an identification phase and a subsequent
+      optimization phase.
+    </p>
+    <p>
+      Using confidence sets together with control-Lyapunov and control-barrier-function
+      techniques, I characterize the conservatism required to maintain safety when the
+      constraints themselves are uncertain.
+    </p>
+    <ul class="pubs">
+      <li>
+        <span class="t">Safety-Aware Learning-Based Control of Systems with
+        Uncertainty-Dependent Constraints</span>
+        With C. Langbort. <i>American Control Conference</i>.
+      </li>
+      <li>
+        <span class="t">Safe Learning-Based Control: Higher-Order Control Barrier Functions
+        Certification</span>
+        In preparation.
+      </li>
+    </ul>
+
+    <h2>Learning from corrupted information</h2>
+    <p>
+      Sequential decision-making also becomes fragile when the observations used for learning
+      cannot be fully trusted. Because future decisions depend on the accumulated data,
+      corrupting past observations can influence an entire subsequent trajectory.
+    </p>
+    <p>
+      I study adaptive decision-making when an adversary can manipulate part of the learning
+      database. For linear quadratic systems, I derive regret guarantees that quantify how
+      corruption propagates through model estimation and future control decisions, and how the
+      resulting performance degradation depends on the adversary's access to the data.
+    </p>
+    <ul class="pubs">
+      <li>
+        <span class="t"><a href="https://doi.org/10.1016/j.automatica.2023.110876">Regret Bounds
+        for LQ Adaptive Control Under Database Attacks</a></span>
+        With C. Langbort. <i>Automatica</i>.
+      </li>
+    </ul>
+
+    <h2>Identifying the best dynamical decision</h2>
+    <figure class="figure side">
+      <img src="assets/fig-best-mode.svg" width="146" height="93"
+           alt="Three arms, each an unknown system shown by a sketch of its trajectory. Arrows labelled 'learn' lead from each arm to a confidence interval on its optimal cost J*. The middle system, whose trajectory settles fastest, has the lowest interval, below a dashed line that the other two lie above, and is marked best.">
+      <figcaption>Each arm is an unknown system. Its optimal cost <i>J</i><sup>&lowast;</sup>
+        is never observed; it is inferred, with confidence, by learning the
+        dynamics.</figcaption>
+    </figure>
+    <p>
+      My current work moves toward <b>bandit-style identification problems with dynamical
+      structure</b>.
+    </p>
+    <p>
+      In classical best-arm identification, each arm produces samples from an unknown reward
+      distribution. I study an analogue in which each alternative is an <b>unknown controlled
+      dynamical system</b>. The objective is to identify the mode with the smallest optimal
+      long-run cost.
+    </p>
+    <p>
+      The difficulty is fundamentally different from ordinary best-arm identification: the
+      value of a mode is not directly observed. It must be inferred by learning its dynamics
+      through interaction, and the informativeness of the observations depends on the states and
+      controls generated along the trajectory.
+    </p>
+    <p class="formula">
+      This leads to an identification complexity governed jointly by <b>optimality gaps</b>,
+      <b>system learnability</b>, and <b>information accumulated through interaction</b>.
+    </p>
+    <p>
+      I develop confidence bounds on mode values using system-identification confidence sets
+      and Riccati perturbation analysis, together with algorithms that allocate interaction
+      across modes while respecting stability and switching constraints.
+    </p>
+    <p>
+      This direction connects <b>best-arm identification, active learning, and controlled
+      dynamical systems</b>.
+    </p>
+
+    <h2>Broader directions</h2>
+    <p>
+      I am particularly interested in decision problems that combine <b>discrete and continuous
+      choices</b>. An agent may need to decide which regime, treatment, model, or operating
+      configuration to select while simultaneously choosing continuous actions that affect both
+      performance and future information.
+    </p>
+    <p>Current directions include:</p>
+    <ul>
+      <li>best-mode and best-region identification in dynamical systems,</li>
+      <li>continuously parameterized decision spaces,</li>
+      <li>bandits with latent dynamical structure,</li>
+      <li>nonstationary and restless-bandit-type problems with controlled dynamics,</li>
+      <li>and multi-agent sequential decision-making.</li>
+    </ul>
+    <p>
+      Across these problems, my goal is to understand how <b>uncertainty, information
+      acquisition, dynamics, and constraints interact in finite time</b>, and to design
+      algorithms whose guarantees remain meaningful while learning is still taking place.
+    </p>
+  </article>
+
+</div>
+
+<div class="site-footer">
+  <div>&copy; 2026 Jafar Abbaszadeh Chekan. Last updated October 2026.</div>
+</div>
+
+</body>
+</html>

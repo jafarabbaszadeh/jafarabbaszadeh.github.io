@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research - Jafar Abbaszadeh Chekan</title>
+<meta name="description" content="Jafar Abbaszadeh Chekan - sequential decision-making under uncertainty: online learning, regret analysis, dynamic optimization and robustness, with finite-time performance guarantees.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#9211;</text></svg>">
+</head>
+<body>
+
+<div class="masthead">
+  <div class="masthead-inner">
+    <a class="site-name" href="index.html">Jafar Abbaszadeh Chekan</a>
+    <nav>
+      <a href="index.html">About</a>
+      <a href="research.html" class="active">Research</a>
+      <a href="publications.html">Publications</a>
+      <a href="talks.html">Talks</a>
+      <a href="teaching.html">Teaching</a>
+    </nav>
+  </div>
+</div>
+
+<div class="page-wrap">
+
+  <aside class="sidebar">
+    <img class="avatar" src="assets/photo.png" onerror="this.style.display='none'" alt="Jafar Abbaszadeh Chekan">
+    <h3>Jafar Abbaszadeh Chekan</h3>
+    <p class="bio">Ph.D. in Aerospace Engineering, University of Illinois Urbana&ndash;Champaign</p>
+    <ul>
+      <li><span>Urbana, IL, USA</span></li>
+      <li><a href="mailto:jafar2@illinois.edu">Email</a></li>
+      <li><a href="https://scholar.google.com/citations?user=YOUR_SCHOLAR_ID">Google Scholar</a></li>
+      <li><a href="https://www.linkedin.com/in/jafar-abbaszadeh">LinkedIn</a></li>
+      <li><a href="assets/cv.pdf">Curriculum Vitae</a></li>
+    </ul>
+  </aside>
+
+  <article class="page">
+    <h1>Research</h1>
+    <hr>
+
+    <p class="lead">
+      I study <b>sequential decision-making under uncertainty</b>: a decision-maker acts
+      repeatedly in an environment whose parameters are unknown, learns from the outcomes of
+      its own actions, and is held to account for the whole trajectory of decisions rather
+      than for the final one. The standard yardstick in online learning is <b>regret</b> &mdash;
+      the cumulative shortfall against the best decision rule one would have chosen knowing
+      the environment. My work argues that regret alone is the wrong contract for
+      consequential decisions, and shows what else can be guaranteed, and at what price.
+    </p>
+
+    <p>
+      Three questions run through the work:
+    </p>
+    <ul>
+      <li><b>What can be promised before the data arrives?</b> Guarantees that hold at every
+          point in time, not only at a horizon fixed in advance.</li>
+      <li><b>What does caution cost?</b> Exploration, robustness and safety are not free;
+          I quantify the exchange rate rather than asserting one side of it.</li>
+      <li><b>What survives an adversary?</b> Performance when the environment shifts regime,
+          or when the data the decision-maker learns from has been tampered with.</li>
+    </ul>
+
+    <p>
+      The mathematical setting is mostly dynamic &mdash; decisions change the state of the
+      system, so today's action moves tomorrow's problem &mdash; which is where online
+      learning, dynamic optimization and control theory meet. The tools are high-probability
+      concentration, regret analysis, optimism in the face of uncertainty, convex and
+      semidefinite relaxation, and dynamic programming.
+    </p>
+
+    <h2>Decisions without a known horizon: any-time guarantees</h2>
+    <p>
+      Almost every regret-optimal algorithm for dynamic decision problems needs to be told the
+      horizon <i>T</i> in advance: the length of the exploration phase and the rate at which
+      experimentation is withdrawn are both calibrated to it. A decision-maker rarely knows
+      when it will be evaluated. Stop early, or be asked to report at an arbitrary date, and
+      the guarantee is void &mdash; worse, the policy may have been over-exploring for a
+      deadline that never came.
+    </p>
+    <p>
+      I design algorithms in which the horizon drops out of the construction entirely: the
+      amount of deliberate experimentation decays on a schedule tied to the information already
+      accumulated, so the regret bound holds <b>at every</b> <i>t</i>. The result is a policy
+      that can be interrupted, audited, or run indefinitely without re-tuning, and whose
+      exploration intensity is a reported quantity rather than a hidden calibration choice.
+    </p>
+    <ul class="pubs">
+      <li>
+        <span class="t"><a href="https://arxiv.org/abs/2406.07746">Any-Time Regret-Guaranteed
+        Algorithm for Control of Linear Quadratic Systems</a></span>
+        With C. Langbort. Under review, <i>Journal of Machine Learning Research</i>.
+      </li>
+    </ul>
+
+    <h2>The price of caution: regret against worst-case exposure</h2>
+    <p>
+      Regret is an average over the horizon. It is silent about how far the system wanders
+      while the decision-maker is still learning &mdash; and in operations, finance or
+      infrastructure, the excursion <i>is</i> the risk. Two policies with the same regret can
+      differ sharply in the worst state they ever visit.
+    </p>
+    <p>
+      Reading the moment a policy is revised as a <b>decision in its own right</b> makes the
+      revision threshold a design variable, and that variable prices the two objectives
+      against each other: tighten it and the worst-case exposure improves while regret
+      degrades, by an exponent I characterize explicitly. The same analysis shows that the most
+      conservative requirement in this literature is not worth its price &mdash; a cheaper
+      commitment rule dominates it. The practical reading is a frontier a decision-maker can
+      sit anywhere on, deliberately, rather than a single operating point inherited from the
+      algorithm.
+    </p>
+
+    <h2>Deciding across regime changes</h2>
+    <p>
+      Environments are not stationary, and the change is often structural rather than
+      incremental: the system moves to a new regime with its own unknown parameters, and the
+      new regime is disclosed only at the moment of the switch. Everything learned about the
+      previous regime is of limited use, and the decision-maker must decide how long to commit
+      to the current one.
+    </p>
+    <p>
+      Commitment length is the lever. Leave too early and the active regime is still badly
+      identified, so the decision is close to uninformed; stay too long and the cost of a
+      regime that no longer fits is paid for nothing. I derive commitment (dwell-time) rules
+      learned online, and separate the switches that are harmless from those that are
+      genuinely costly, so the guarantee degrades only with the number of costly transitions
+      rather than with the total count.
+    </p>
+    <ul class="pubs">
+      <li>
+        <span class="t"><a href="https://doi.org/10.1109/TAC.2024.3440348">Learn and Control
+        while Switching: With Guaranteed Stability and Sublinear Regret</a></span>
+        With C. Langbort. <i>IEEE Transactions on Automatic Control</i>, 2024.
+      </li>
+      <li>
+        <span class="t"><a href="https://arxiv.org/abs/2606.22223">Regret-Guaranteed Safe
+        Switching with Minimum Cost: LQR Setting with Unknown Dynamics</a></span>
+        With S. R. Etesami and C. Langbort. Under review, <i>SIAM Journal on Control and
+        Optimization</i>.
+      </li>
+      <li>
+        <span class="t">Joint Stabilization and Regret Minimization through Switching in
+        Over-Actuated Systems</span>
+        With K. Azizzadenesheli and C. Langbort. <i>IFAC ROCOND</i>, 2024.
+      </li>
+    </ul>
+
+    <h2>Learning under constraints that are themselves uncertain</h2>
+    <p>
+      Feasibility is usually stated as if the constraint set were known. Often it is not: the
+      admissible region is defined through a quantity that has to be estimated from the same
+      data used to make decisions &mdash; a capacity, a tolerance, an unknown coupling. The
+      decision-maker must stay feasible while still learning what feasible means, which rules
+      out the usual division of labour between an estimation phase and an optimization phase.
+    </p>
+    <p>
+      I give policies that keep the system inside the admissible region for the entire
+      trajectory, with high probability and without assuming the constraint is known at the
+      outset, and characterize the conservatism this costs relative to the known-constraint
+      benchmark.
+    </p>
+    <ul class="pubs">
+      <li>
+        <span class="t">Safety-Aware Learning-Based Control of Systems with Uncertainty
+        Dependent Constraints</span>
+        With C. Langbort. <i>American Control Conference</i>, 2024.
+      </li>
+      <li>
+        <span class="t">Safe Learning-Based Control: Higher-Order Control Barrier Functions
+        Certification</span>
+        With S. R. Etesami and C. Langbort. In preparation.
+      </li>
+    </ul>
+
+    <h2>Decisions from data an adversary can touch</h2>
+    <p>
+      A data-driven decision is only as good as the records behind it. When part of the history
+      can be corrupted &mdash; by a strategic agent with an interest in the outcome, or by an
+      intruder in the data pipeline &mdash; the right question is not whether performance
+      degrades but by how much, and whether that degradation can be bounded as a function of
+      the adversary's budget.
+    </p>
+    <p>
+      I give regret guarantees that remain valid under corruption of the learning database,
+      with the damage an adversary can force quantified in terms of how much data they reach.
+      This gives a defender something to act on: how much corruption the policy absorbs before
+      its guarantee is worth having, and where auditing effort pays off most.
+    </p>
+    <ul class="pubs">
+      <li>
+        <span class="t"><a href="https://doi.org/10.1016/j.automatica.2023.110876">Regret Bounds
+        for LQ Adaptive Control Under Database Attacks</a></span>
+        With C. Langbort. <i>Automatica</i>, 2023.
+      </li>
+    </ul>
+
+    <h2>Where I am heading</h2>
+    <p>
+      Two directions. The first is <b>multi-agent</b> sequential decision-making: when several
+      learners with their own objectives act on a shared system, regret has to be stated
+      against an equilibrium rather than a single best policy, and incentives interact with
+      exploration. The second is decision problems that mix <b>discrete and continuous</b>
+      choices &mdash; which option to commit to, and how intensely to act on it &mdash; which
+      is the structure behind most operational decisions and is poorly served by either pure
+      combinatorial or pure continuous machinery. In both cases the agenda is the same:
+      finite-time, high-probability statements a decision-maker can rely on before the data
+      arrives.
+    </p>
+
+    <h2>Earlier work</h2>
+    <p>
+      Before my doctoral work I worked on applied control and energy systems &mdash; stability
+      analysis of nonlinear mechanical systems, and data-driven energy management for plug-in
+      hybrid electric vehicles and thermostatically controlled loads, where the decisions are
+      made under demand and price uncertainty. Those papers are listed on the
+      <a href="publications.html">publications</a> page.
+    </p>
+  </article>
+
+</div>
+
+<div class="site-footer">
+  <div>&copy; 2026 Jafar Abbaszadeh Chekan. Last updated October 2026.</div>
+</div>
+
+</body>
+</html>

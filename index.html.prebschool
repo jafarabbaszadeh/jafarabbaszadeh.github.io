@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About me - Jafar Abbaszadeh Chekan</title>
+<meta name="description" content="Jafar Abbaszadeh Chekan - decision-making under uncertainty: online learning, optimization, control theory and game theory, with finite-time statistical and system-theoretic guarantees.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#9211;</text></svg>">
+</head>
+<body>
+
+<div class="masthead">
+  <div class="masthead-inner">
+    <a class="site-name" href="index.html">Jafar Abbaszadeh Chekan</a>
+    <nav>
+      <a href="index.html" class="active">About</a>
+      <a href="research.html">Research</a>
+      <a href="publications.html">Publications</a>
+      <a href="talks.html">Talks</a>
+      <a href="teaching.html">Teaching</a>
+    </nav>
+  </div>
+</div>
+
+<div class="page-wrap">
+
+  <aside class="sidebar">
+    <img class="avatar" src="assets/photo.png" onerror="this.style.display='none'" alt="Jafar Abbaszadeh Chekan">
+    <h3>Jafar Abbaszadeh Chekan</h3>
+    <p class="bio">Ph.D. in Aerospace Engineering, University of Illinois Urbana&ndash;Champaign</p>
+    <ul>
+      <li><span>Urbana, IL, USA</span></li>
+      <li><a href="mailto:jafar2@illinois.edu">Email</a></li>
+      <li><a href="https://scholar.google.com/citations?user=YOUR_SCHOLAR_ID">Google Scholar</a></li>
+      <li><a href="https://www.linkedin.com/in/jafar-abbaszadeh">LinkedIn</a></li>
+      <li><a href="assets/cv.pdf">Curriculum Vitae</a></li>
+    </ul>
+  </aside>
+
+  <article class="page">
+    <h1>About me</h1>
+    <hr>
+
+    <p>
+      Welcome to my homepage! I received my Ph.D. in Aerospace Engineering from the
+      <a href="https://illinois.edu">University of Illinois Urbana&ndash;Champaign</a>, at the
+      <a href="https://csl.illinois.edu/">Coordinated Science Laboratory</a>.
+      I work on <b>decision-making under uncertainty</b>, across <b>online learning</b>,
+      <b>optimization</b>, <b>control theory</b> and <b>game theory</b>, with an emphasis on
+      finite-time statistical and system-theoretic guarantees.
+    </p>
+
+    <p>
+      My doctoral research develops regret-guaranteed learning algorithms for dynamical systems
+      &mdash; including an any-time OFU-based algorithm for LQ control with unknown dynamics
+      &mdash; and investigates the interplay between online learning and switched/hybrid systems
+      control; my thesis is <i>Safety-Aware Learning-Based Control</i>. My current interests
+      extend toward multi-agent learning and sequential decision-making with mixed discrete and
+      continuous decisions. On the application side, I am
+      particularly interested in autonomous and multi-agent systems, including robotics, as well
+      as high-stakes sequential decision-making settings such as social systems and healthcare.
+    </p>
+
+    <hr>
+
+    <p><b>I am currently on the job market for postdoctoral positions.</b>
+       If you have an opening in online learning, control, or sequential decision-making,
+       I would be glad to hear from you at
+       <a href="mailto:jafar2@illinois.edu">jafar2@illinois.edu</a>.</p>
+
+    <h2>Appointment</h2>
+    <p>
+      <b>Ph.D. Graduate</b>, Department of Aerospace Engineering,<br>
+      <a href="https://csl.illinois.edu/">Coordinated Science Laboratory</a> (affiliated)<br>
+      <a href="https://illinois.edu">University of Illinois Urbana&ndash;Champaign</a>
+    </p>
+
+    <h2>Past Professional Experience</h2>
+    <p>
+      <b>Graduate Teaching Assistant</b>, Department of Aerospace Engineering,<br>
+      University of Illinois Urbana&ndash;Champaign, 2024&ndash;2025.
+    </p>
+    <p>
+      <b>Visiting Researcher</b>, Tower Foundation,<br>
+      San Jose State University, 2016&ndash;2017. (Host: Prof. Saeid Bashash)
+    </p>
+
+    <h2>Research Interests</h2>
+    <ul>
+      <li><b>Online learning for control</b>: regret-guaranteed algorithms for LQ systems with
+          unknown dynamics, any-time guarantees without a known horizon, exploration&ndash;exploitation
+          trade-offs.</li>
+      <li><b>Learning and switched/hybrid systems</b>: when to switch and at what cost in regret,
+          dwell-time design, stability across mode changes.</li>
+      <li><b>Safety-aware learning-based control</b>: state-norm bounds, forward invariance of safe
+          sets, control barrier function certification, learning under corrupted data.</li>
+      <li><b>Multi-agent learning and sequential decision-making</b>: problems with mixed discrete
+          and continuous decisions.</li>
+    </ul>
+
+    <h2>Selected works</h2>
+    <ul>
+      <li><a href="https://arxiv.org/abs/2406.07746">Any-Time Regret-Guaranteed Algorithm for
+          Control of Linear Quadratic Systems</a>. Under review, JMLR.</li>
+      <li><a href="https://doi.org/10.1109/TAC.2024.3440348">Learn and Control while Switching:
+          With Guaranteed Stability and Sublinear Regret</a>. IEEE TAC 2024.</li>
+      <li><a href="https://doi.org/10.1016/j.automatica.2023.110876">Regret Bounds for LQ Adaptive
+          Control Under Database Attacks</a>. Automatica 2023.</li>
+      <li><a href="https://arxiv.org/abs/2606.22223">Regret-Guaranteed Safe Switching with Minimum
+          Cost: LQR Setting with Unknown Dynamics</a>. Under review, SICON.</li>
+    </ul>
+
+    <h2>News</h2>
+    <ul>
+      <li>Sep 2026: I defended my Ph.D. thesis, &ldquo;Safety-Aware Learning-Based Control.&rdquo;
+          [<a href="assets/defense-slides.pdf">slides</a>]</li>
+      <li>Nov 2024: I gave talks on fully adaptive regret-guaranteed LQ control at the University
+          of Pennsylvania, MIT, Harvard, and the NetCon Seminar at KTH.</li>
+      <li>Oct 2024: I gave a talk at ETH Zurich on tuning the exploration&ndash;exploitation
+          trade-off to further optimize regret bounds.</li>
+      <li>Sep 2024: I gave a talk at the Informal Systems Seminar (ISS), McGill University.</li>
+      <li>Aug 2024: Our paper
+          <a href="https://doi.org/10.1109/TAC.2024.3440348">&ldquo;Learn and Control while
+          Switching: With Guaranteed Stability and Sublinear Regret&rdquo;</a> appeared in
+          IEEE Transactions on Automatic Control.</li>
+      <li>2024: I received the University Block Grant Fellowship, Grainger College of Engineering,
+          UIUC.</li>
+      <li>Feb 2024: I presented a poster at the Graduation Day of the Information Theory and
+          Applications (ITA) Workshop, San Diego.</li>
+      <li>Mar 2023: Our paper
+          <a href="https://doi.org/10.1016/j.automatica.2023.110876">&ldquo;Regret Bounds for LQ
+          Adaptive Control Under Database Attacks&rdquo;</a> appeared in Automatica.</li>
+      <li>2023: I received the Mavis Future Faculty Fellowship and the Kenneth Lee Herrick
+          Memorial Award, UIUC.</li>
+      <li>2020: I received the Outstanding Graduate Student Award, Department of Aerospace
+          Engineering, UIUC.</li>
+    </ul>
+
+    <h2>Professional Services</h2>
+    <p>Reviewer for</p>
+    <ul>
+      <li>Control and systems: VENUES YOU REVIEW FOR (e.g. IEEE Transactions on Automatic Control,
+          Automatica, ACC, CDC).</li>
+      <li>Machine learning: VENUES YOU REVIEW FOR (e.g. NeurIPS, ICML, L4DC).</li>
+    </ul>
+  </article>
+
+</div>
+
+<div class="site-footer">
+  <div>&copy; 2026 Jafar Abbaszadeh Chekan. Last updated October 2026.</div>
+</div>
+
+</body>
+</html>

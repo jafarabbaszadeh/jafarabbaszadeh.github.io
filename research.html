@@ -44,8 +44,9 @@
 
     <p class="lead">
       I study how a decision-maker should learn and act when the environment is initially
-      unknown. Each action then does double duty: it determines immediate performance, and it
-      generates the data on which later decisions rely. My work asks how information should
+      unknown. Each action serves multiple purposes: it determines immediate performance,
+      influences the evolution of the underlying system, and generates the data on which
+      subsequent decisions rely. My work asks how information should
       be acquired while decisions are being made, which guarantees can be maintained during
       learning rather than only at its end, and what safety, robustness, and scalability cost
       in performance. Linear&ndash;quadratic and switched systems are the settings in which I
@@ -54,42 +55,75 @@
       further.
     </p>
 
-    <h2>Mixed discrete&ndash;continuous decision-making</h2>
+    <h2>Pure exploration in dynamical bandits</h2>
+    <p>
+      My research explores extensions of classical bandit formulations to settings in which
+      alternatives are themselves controlled dynamical systems. In such settings, information
+      acquisition, feedback control, and the evolution of the underlying system are inherently
+      coupled. This raises fundamental questions about statistical identification, exploration
+      efficiency, and learning under dynamical constraints.
+    </p>
+
+    <h3>Best-mode identification</h3>
     <figure class="figure side">
       <img src="assets/fig-best-mode.svg" width="146" height="93"
-           alt="Three arms, each an unknown system shown by a sketch of its trajectory. Arrows labelled 'learn' lead from each arm to a confidence interval on its optimal cost J*. The middle system, whose trajectory settles fastest, has the lowest interval, below a dashed line that the other two lie above, and is marked best.">
+           alt="Three arms, each an unknown system shown by a sketch of its trajectory; the trajectories differ in shape but settle at a similar rate. Arrows labelled 'learn' lead from each arm to a confidence interval on its optimal cost J*. The middle system has the lowest interval, below a dashed line that the other two lie above, and is marked best.">
       <figcaption>Each arm is an unknown control system. Its optimal average expected cost
         <i>J</i><sup>&lowast;</sup> is unknown; it is inferred, with confidence, through
         learning.</figcaption>
     </figure>
     <p>
-      My current work studies decisions that pair a discrete choice, which mode or alternative
-      to commit to, with continuous control within it. A central instance is identification:
-      among several unknown dynamical systems, which has the smallest optimal long-run cost? It
-      is an analogue of best-arm identification in multi-armed bandits, with differences that
-      change the problem. A mode's value is never sampled; it must be inferred by learning the
-      dynamics. Observations depend on the trajectory and on the control policy, so they are not
-      independent samples, and the continuous control choices determine how informative they
-      are. Switching between alternatives may also be limited by safety and by minimum
-      commitment periods.
+      My recent work introduces <b>Best-Mode Identification (BMI)</b> in switched
+      linear&ndash;quadratic systems with unknown dynamics, extending classical best-arm
+      identification to settings in which arms represent controlled dynamical systems. The
+      objective is to identify the mode attaining the smallest optimal average expected cost
+      while maintaining closed-loop stability throughout learning. Unlike classical bandits,
+      information acquisition is governed by the state dynamics and control decisions, mode
+      performance is characterized by an implicit functional of unknown dynamical parameters,
+      and stability imposes dwell-time constraints on mode selection.
     </p>
     <p>
-      I am developing confidence bounds on mode values, built from system-identification
-      confidence sets and Riccati perturbation analysis, together with allocation rules that
-      respect stability and switching constraints. A guiding question is how the difficulty of
-      identification depends jointly on the gaps between modes, the learnability of each
-      system, and the information gathered through interaction. Related directions include
-      <b>best-region identification</b> over continuously parameterized decision spaces,
-      <b>restless-bandit</b> problems with controlled dynamics, and <b>interacting
-      decision-makers</b>, with
-      applications in energy systems, robotics, and healthcare operations.
+      I develop a stability-aware adaptive identification algorithm with high-probability,
+      instance-dependent identification-time upper bounds and establish complementary
+      information-theoretic lower bounds. The analysis recovers the inverse-square gap
+      dependence of classical best-arm identification while revealing fundamental
+      system-theoretic dependencies, characterizing the interplay between statistical
+      identification, controlled information acquisition, and dynamical stability.
     </p>
     <ul class="pubs">
       <li>
-        <span class="t">From Best-Arm to Best-Mode Identification</span>
-        In preparation.
+        <span class="t"><a href="https://arxiv.org/abs/2612.24989">From Best-Arm to Best-Mode
+        Identification</a></span>
+        Preprint, 2026.
       </li>
     </ul>
+
+    <h3>Structured best-mode identification</h3>
+    <figure class="figure side">
+      <img src="assets/fig-structured-best-mode.svg" width="157" height="102"
+           alt="A family of four unknown systems indexed by a parameter theta, shown as boxes whose trajectories change gradually from left to right and settle at the same rate. Only the two middle systems are probed, with arrows labelled 'learn'; the two outer ones are drawn dashed. Below, a confidence band on the optimal cost J* over theta is narrow around the probed systems and wide toward the outer ones, yet stays above a dashed line there. The part of the band below the line, around the right-hand probed system, is marked best.">
+      <figcaption>The arms form a family indexed by a parameter <i>&theta;</i>. Learning
+        some of its members narrows the confidence band on <i>J</i><sup>&lowast;</sup>
+        across the family, so the dashed members can be ruled out without being
+        probed.</figcaption>
+    </figure>
+    <p>
+      My ongoing research extends best-mode identification to parameterized families of
+      controlled dynamical systems, where the alternatives may be indexed by a continuous
+      parameter space and share an underlying structural relationship.
+    </p>
+    <p>
+      Unlike the unstructured setting, information acquired by interacting with one dynamical
+      system can inform the identification of other systems within the family. This introduces
+      new opportunities for statistically efficient exploration while raising fundamental
+      questions about how structural information, controlled dynamics, and stability
+      constraints jointly determine identification complexity.
+    </p>
+    <p>
+      A central objective is to develop adaptive identification strategies that exploit this
+      shared structure to improve statistical efficiency without compromising dynamical
+      stability.
+    </p>
 
     <h2>Anytime learning and performance&ndash;safety trade-offs</h2>
     <figure class="figure side">
@@ -114,15 +148,16 @@
       these restrictions can be relaxed through a continuously parameterized family of
       algorithms, equipped with a <b>dwell-time mechanism</b> for
       <b>exploration&ndash;exploitation trade-off</b> tuning. This
-      framework reveals an explicit trade-off between regret and state regulation: tightening
-      the update rule improves the state bound at the expense of the regret guarantee, but only
-      up to a threshold.
+      framework characterizes the trade-off between regret and state amplification and
+      demonstrates that strong sequential stability can be unnecessarily restrictive: a
+      suitable member of the parameterized family achieves the same state-norm guarantee
+      while attaining a strictly better regret rate.
     </p>
     <ul class="pubs">
       <li>
         <span class="t"><a href="https://arxiv.org/abs/2406.07746">Any-Time Regret-Guaranteed
         Algorithm for Control of Linear Quadratic Systems</a></span>
-        With C. Langbort. Under revision at <i>Journal of Machine Learning Research</i>.
+        With C. Langbort. Preprint, revised 2026.
       </li>
     </ul>
 
@@ -152,8 +187,10 @@
       from an additional term accounting only for unfavorable transitions&mdash;those into
       regimes with a higher optimal cost-to-go. These results motivate a related but distinct
       question: <b>what if the decision-maker can also choose which regime to operate in?</b> This
-      leads to my ongoing research on safe best-mode identification, where learning, regime
-      selection, and switching constraints must be addressed jointly.
+      question led to my recent work on
+      <a href="https://arxiv.org/abs/2612.24989">best-mode identification</a>, which provides a
+      theoretical framework for jointly addressing information acquisition, feedback control,
+      and regime selection under stability constraints.
     </p>
     <ul class="pubs">
       <li>
@@ -228,7 +265,7 @@
 </div>
 
 <div class="site-footer">
-  <div>&copy; 2026 Jafar Abbaszadeh Chekan. Last updated October 2026.</div>
+  <div>&copy; 2026 Jafar Abbaszadeh Chekan. Last updated December 2026.</div>
 </div>
 
 </body>

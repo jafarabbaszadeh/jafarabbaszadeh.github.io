@@ -381,7 +381,8 @@ ul.news .date {
 }
 
 /* a floated figure never runs into the next section */
-.page h2 { clear: both; }
+.page h2,
+.page h3 { clear: both; }
 
 @media (max-width: 600px) {
   .figure.side {

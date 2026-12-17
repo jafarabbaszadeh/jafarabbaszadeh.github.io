@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research - Jafar Abbaszadeh Chekan</title>
+<meta name="description" content="Jafar Abbaszadeh Chekan - decision-making under uncertainty: online learning, optimization, control theory and game theory, with finite-time statistical and system-theoretic guarantees.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#9211;</text></svg>">
+</head>
+<body>
+
+<div class="masthead">
+  <div class="masthead-inner">
+    <a class="site-name" href="index.html">Jafar Abbaszadeh Chekan</a>
+    <nav>
+      <a href="index.html">About</a>
+      <a href="research.html" class="active">Research</a>
+      <a href="publications.html">Publications</a>
+      <a href="talks.html">Talks</a>
+      <a href="teaching.html">Teaching</a>
+    </nav>
+  </div>
+</div>
+
+<div class="page-wrap">
+
+  <aside class="sidebar">
+    <img class="avatar" src="assets/photo.png" onerror="this.style.display='none'" alt="Jafar Abbaszadeh Chekan">
+    <h3>Jafar Abbaszadeh Chekan</h3>
+    <p class="bio">Ph.D. in Aerospace Engineering, University of Illinois Urbana&ndash;Champaign</p>
+    <ul>
+      <li><span>Urbana, IL, USA</span></li>
+      <li><a href="mailto:jafar2@illinois.edu">Email</a></li>
+      <li><a href="https://scholar.google.com/citations?user=YOUR_SCHOLAR_ID">Google Scholar</a></li>
+      <li><a href="https://www.linkedin.com/in/jafar-abbaszadeh">LinkedIn</a></li>
+      <li><a href="assets/cv.pdf">Curriculum Vitae</a></li>
+    </ul>
+  </aside>
+
+  <article class="page">
+    <h1>Research</h1>
+    <hr>
+
+    <p>
+      A learning controller acting on a system it does not yet understand is judged, in the
+      literature, almost entirely by <b>regret</b>. My work asks what it should
+      <b>also</b> be judged by &mdash; and shows that the extra guarantee is usually available,
+      at a price you can name.
+    </p>
+
+    <h2>Any-time regret guarantees for LQ control</h2>
+    <p>
+      Most regret-optimal algorithms for linear quadratic control need the horizon
+      <i>T</i> in advance: it sets the warm-up length and the exploration schedule. That makes
+      them non-adaptive &mdash; stop early and the guarantee is void. By driving the
+      input-perturbation variance down over time, the horizon drops out of the construction,
+      and the regret bound holds at <b>every</b> <i>t</i> rather than at one planned endpoint.
+    </p>
+    <ul class="pubs">
+      <li>
+        <span class="t"><a href="https://arxiv.org/abs/2406.07746">Any-Time Regret-Guaranteed
+        Algorithm for Control of Linear Quadratic Systems</a></span>
+        With C. Langbort. Under review, <i>Journal of Machine Learning Research</i>.
+      </li>
+    </ul>
+
+    <h2>Regret against the state norm: a genuine trade-off</h2>
+    <p>
+      Regret is an average over the horizon; it says nothing about how large the state gets
+      along the way. Reading the policy-update rule as a <b>switching decision</b> turns the
+      update threshold into a design variable, and that variable trades the two against each
+      other: tightening it improves the state-norm bound and costs regret. The exchange rate
+      is explicit, and it shows that the strongest stability notion in this line of work is
+      not worth its price &mdash; a dwell-time design dominates it.
+    </p>
+
+    <h2>Learning and switched systems</h2>
+    <p>
+      When actuation moves between modes, each mode carries its own unknown dynamics and the
+      next mode is disclosed only at the instant of switching. The dwell time is then the
+      lever: leave too early and the active mode is still poorly identified; stay too long and
+      the cost is paid for nothing. We give dwell-time rules learned online that keep the
+      state norm bounded across switches while the regret stays guaranteed.
+    </p>
+    <ul class="pubs">
+      <li>
+        <span class="t"><a href="https://doi.org/10.1109/TAC.2024.3440348">Learn and Control
+        while Switching: With Guaranteed Stability and Sublinear Regret</a></span>
+        With C. Langbort. <i>IEEE Transactions on Automatic Control</i>, 2024.
+      </li>
+      <li>
+        <span class="t"><a href="https://arxiv.org/abs/2606.22223">Regret-Guaranteed Safe
+        Switching with Minimum Cost: LQR Setting with Unknown Dynamics</a></span>
+        With S. R. Etesami and C. Langbort. Under review, <i>SIAM Journal on Control and
+        Optimization</i>.
+      </li>
+      <li>
+        <span class="t">Joint Stabilization and Regret Minimization through Switching in
+        Over-Actuated Systems</span>
+        With K. Azizzadenesheli and C. Langbort. <i>IFAC ROCOND</i>, 2024.
+      </li>
+    </ul>
+
+    <h2>Safety while the controller is still learning</h2>
+    <p>
+      Safety is usually stated for a known system. In practice the safe set itself can depend
+      on what is unknown: the admissible region is defined through a term that has to be
+      estimated from data. We enforce forward invariance while that constraint is still being
+      learned, with high-probability guarantees throughout.
+    </p>
+    <ul class="pubs">
+      <li>
+        <span class="t">Safety-Aware Learning-Based Control of Systems with Uncertainty
+        Dependent Constraints</span>
+        With C. Langbort. <i>American Control Conference</i>, 2024.
+      </li>
+      <li>
+        <span class="t">Safe Learning-Based Control: Higher-Order Control Barrier Functions
+        Certification</span>
+        With S. R. Etesami and C. Langbort. In preparation.
+      </li>
+    </ul>
+
+    <h2>Learning from corrupted data</h2>
+    <p>
+      A learning controller is only as good as the records it learns from. When an adversary
+      can tamper with the database behind the loop, the question is how much performance that
+      buys them: we give regret bounds that survive the attack, with the degradation an
+      attacker can force quantified.
+    </p>
+    <ul class="pubs">
+      <li>
+        <span class="t"><a href="https://doi.org/10.1016/j.automatica.2023.110876">Regret Bounds
+        for LQ Adaptive Control Under Database Attacks</a></span>
+        With C. Langbort. <i>Automatica</i>, 2023.
+      </li>
+    </ul>
+
+    <h2>Earlier work</h2>
+    <p>
+      Before my doctoral work I worked on applied control and energy systems &mdash; chaos
+      control and stability analysis of mechanical systems, and data-driven power management
+      for plug-in hybrid electric vehicles and thermostatically controlled loads. Those papers
+      are listed on the <a href="publications.html">publications</a> page.
+    </p>
+  </article>
+
+</div>
+
+<div class="site-footer">
+  <div>&copy; 2026 Jafar Abbaszadeh Chekan. Last updated October 2026.</div>
+</div>
+
+</body>
+</html>

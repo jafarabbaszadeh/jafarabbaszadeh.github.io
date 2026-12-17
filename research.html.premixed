@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research - Jafar Abbaszadeh Chekan</title>
+<meta name="description" content="Jafar Abbaszadeh Chekan - sequential decision-making under uncertainty: online learning, bandit theory, reinforcement learning, optimization and control, with finite-time guarantees.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#9211;</text></svg>">
+</head>
+<body>
+
+<div class="masthead">
+  <div class="masthead-inner">
+    <a class="site-name" href="index.html">Jafar Abbaszadeh Chekan</a>
+    <nav>
+      <a href="index.html">About</a>
+      <a href="research.html" class="active">Research</a>
+      <a href="publications.html">Publications</a>
+      <a href="talks.html">Talks</a>
+      <a href="teaching.html">Teaching</a>
+    </nav>
+  </div>
+</div>
+
+<div class="page-wrap">
+
+  <aside class="sidebar">
+    <img class="avatar" src="assets/photo.png" onerror="this.style.display='none'" alt="Jafar Abbaszadeh Chekan">
+    <h3>Jafar Abbaszadeh Chekan</h3>
+    <p class="bio">Ph.D. in Aerospace Engineering, University of Illinois Urbana&ndash;Champaign</p>
+    <ul>
+      <li><span>Urbana, IL, USA</span></li>
+      <li><a href="mailto:jafar2@illinois.edu">Email</a></li>
+      <li><a href="https://scholar.google.com/citations?hl=en&amp;user=64oJ2a0AAAAJ&amp;view_op=list_works&amp;sortby=pubdate">Google Scholar</a></li>
+      <li><a href="https://www.linkedin.com/in/jafar-abbaszadeh">LinkedIn</a></li>
+      <li><a href="assets/cv.pdf">Curriculum Vitae</a></li>
+    </ul>
+  </aside>
+
+  <article class="page">
+    <h1>Research</h1>
+    <hr>
+
+    <p class="lead">
+      I study how a decision-maker should learn and act when the environment is initially
+      unknown. Each action then does double duty: it determines immediate performance, and it
+      generates the data on which later decisions rely. In dynamical environments it also
+      changes the state that later decisions face. My work asks how information should be
+      acquired while decisions are being made, which guarantees can be maintained during
+      learning rather than only at its end, and what safety, robustness, and commitment cost
+      in performance. Linear&ndash;quadratic and switched systems are the settings in which I
+      analyze these questions, because they admit sharp finite-time results; the questions
+      themselves belong to sequential decision-making in general.
+    </p>
+
+    <h2>Anytime learning and performance&ndash;safety trade-offs</h2>
+    <figure class="figure side">
+      <img src="assets/fig-anytime.svg" width="135" height="100"
+           alt="Two runs, one color each. Top: both regret curves grow like the square root of t, with the navy curve above the orange one. Bottom: the orange run's state norm swings widely under a high dashed cap, while the navy run's state norm stays low under a lower cap. The time axis has no end marked.">
+      <figcaption>Lower regret does not mean tighter control of the trajectory.</figcaption>
+    </figure>
+    <p>
+      Guarantees for learning-based control are usually stated for a horizon fixed in
+      advance, with exploration tuned to that horizon. For linear&ndash;quadratic systems with
+      unknown dynamics, I developed an anytime algorithm: the exploratory input perturbation
+      decays over time, so no horizon needs to be known, and with high probability the regret
+      is of order &radic;<i>t</i>, up to logarithmic factors, at every time <i>t</i>, together
+      with a bound on the state.
+    </p>
+    <p>
+      Regret does not say how large the state becomes along the way. Bounding it has relied on
+      strong sequential stability, which keeps consecutive policies close enough that their
+      transients never compound. I showed that this requirement can be relaxed: a family of
+      policy-update rules, indexed by a single parameter and paired with a dwell time measured
+      in accumulated information, keeps the state bounded and makes the trade-off explicit.
+      Beyond a point, tightening the rule improves the state bound only at the expense of the
+      regret bound, and the most conservative rule, the one that enforces strong sequential
+      stability, is dominated: a looser rule matches its state bound with a better regret
+      bound.
+    </p>
+    <ul class="pubs">
+      <li>
+        <span class="t"><a href="https://arxiv.org/abs/2406.07746">Any-Time Regret-Guaranteed
+        Algorithm for Control of Linear Quadratic Systems</a></span>
+        With C. Langbort. Under revision at <i>Journal of Machine Learning Research</i>.
+      </li>
+    </ul>
+
+    <h2>Decision-making across regime changes</h2>
+    <figure class="figure side">
+      <img src="assets/fig-regime-treatment.svg" width="129" height="68"
+           alt="A patient's state over time under therapies A, B and C. The switch from A to B comes too early and the state spikes above the safe range; the switch from B to C follows a long enough dwell and the state stays inside it.">
+      <figcaption>Personalized treatment: switching therapy too early pushes the patient's
+        state outside the safe range.</figcaption>
+    </figure>
+    <p>
+      Many decision problems involve several operating regimes, such as alternative
+      treatments or operating configurations, each with its own unknown dynamics. The
+      decision-maker makes a discrete choice, which regime to be in and when to leave it, and a
+      continuous one, how to act within it. Transitions are consequential: switching can
+      amplify the state even between individually stable regimes, and switching too early can
+      push the system out of its safe range.
+    </p>
+    <p>
+      My work develops strategies that learn the unknown dynamics while choosing both the
+      switching times and the controls within each regime. In the most recent, a dwell time
+      learned from data keeps the state under control across switches, and the expected regret
+      against a benchmark that knows every regime grows sublinearly in the number of switches,
+      apart from a term that counts only harmful switches: those into a regime with a larger
+      cost-to-go. Earlier work studied over-actuated systems that switch between actuating
+      modes, guaranteeing stability alongside sublinear regret. These problems raise a natural
+      next question: when the regime can be chosen, which one is best?
+    </p>
+    <ul class="pubs">
+      <li>
+        <span class="t"><a href="https://arxiv.org/abs/2606.22223">Regret-Guaranteed Safe
+        Switching with Minimum Cost: LQR Setting with Unknown Dynamics</a></span>
+        With S. R. Etesami and C. Langbort. Under review at <i>SIAM Journal on Control and
+        Optimization</i>.
+      </li>
+      <li>
+        <span class="t"><a href="https://doi.org/10.1109/TAC.2024.3440348">Learn and Control
+        while Switching: With Guaranteed Stability and Sublinear Regret</a></span>
+        With C. Langbort. <i>IEEE Transactions on Automatic Control</i>.
+      </li>
+      <li>
+        <span class="t">Joint Stabilization and Regret Minimization through Switching in
+        Over-Actuated Systems</span>
+        With K. Azizzadenesheli and C. Langbort. <i>IFAC ROCOND</i>.
+      </li>
+    </ul>
+
+    <h2>Safe and robust learning under uncertainty</h2>
+    <figure class="figure side">
+      <img src="assets/fig-safe-set.svg" width="130" height="77"
+           alt="State space. A dashed region K, the unknown safe set, contains two nested shaded regions, the certified sets K-hat at times t and t-prime, the later one larger. A trajectory starts in the smaller certified set and moves into the larger one without leaving it.">
+      <figcaption>Learning the safe set safely. The safe set depends on the unknown
+        dynamics; certified inner approximations, valid with high probability, grow as data
+        accumulate, and the trajectory never leaves them.</figcaption>
+    </figure>
+    <p>
+      This work asks how a decision-maker can learn reliably when its feasibility conditions
+      or its data cannot be taken at face value. In the first setting, whether an action is
+      safe depends on parameters that must be learned from the data the system generates while
+      operating. Combining confidence sets with control Lyapunov and control barrier functions,
+      I designed controllers that remain safe with high probability throughout learning, and
+      characterized the conservatism this requires.
+    </p>
+    <p>
+      In the second, an adversary can alter part of the learner's stored data. For adaptive
+      linear&ndash;quadratic control I derived regret bounds under such attacks, quantifying
+      how corruption propagates through model estimation into later decisions and how the
+      degradation depends on the adversary's access to the data.
+    </p>
+    <ul class="pubs">
+      <li>
+        <span class="t">Safety-Aware Learning-Based Control of Systems with
+        Uncertainty-Dependent Constraints</span>
+        With C. Langbort. <i>American Control Conference</i>.
+      </li>
+      <li>
+        <span class="t"><a href="https://doi.org/10.1016/j.automatica.2023.110876">Regret Bounds
+        for LQ Adaptive Control Under Database Attacks</a></span>
+        With C. Langbort. <i>Automatica</i>.
+      </li>
+      <li>
+        <span class="t">Safe Learning-Based Control: Higher-Order Control Barrier Functions
+        Certification</span>
+        In preparation.
+      </li>
+    </ul>
+
+    <h2>Current and emerging directions</h2>
+    <figure class="figure side">
+      <img src="assets/fig-best-mode.svg" width="146" height="93"
+           alt="Three arms, each an unknown system shown by a sketch of its trajectory. Arrows labelled 'learn' lead from each arm to a confidence interval on its optimal cost J*. The middle system, whose trajectory settles fastest, has the lowest interval, below a dashed line that the other two lie above, and is marked best.">
+      <figcaption>Each arm is an unknown system. Its optimal cost <i>J</i><sup>&lowast;</sup>
+        is never observed; it is inferred, with confidence, by learning the
+        dynamics.</figcaption>
+    </figure>
+    <p>
+      My current work asks which regime is best, posed as an identification problem: among
+      several unknown dynamical systems, which has the smallest optimal long-run cost? It is an
+      analogue of best-arm identification in multi-armed bandits, with differences that change
+      the problem. A mode's value is never sampled; it must be inferred by learning the
+      dynamics. Observations depend on the trajectory and on the control policy, so they are not
+      independent samples, and the continuous control choices determine how informative they
+      are. Switching between alternatives may also be limited by safety and by minimum
+      commitment periods.
+    </p>
+    <p>
+      I am developing confidence bounds on mode values, built from system-identification
+      confidence sets and Riccati perturbation analysis, together with allocation rules that
+      respect stability and switching constraints. A guiding question is how the difficulty of
+      identification depends jointly on the gaps between modes, the learnability of each
+      system, and the information gathered through interaction. Related directions include
+      best-region identification over continuously parameterized decision spaces,
+      restless-bandit problems with controlled dynamics, and interacting decision-makers, with
+      applications in energy systems, robotics, and healthcare operations.
+    </p>
+    <ul class="pubs">
+      <li>
+        <span class="t">From Best-Arm to Best-Mode Identification</span>
+        In preparation.
+      </li>
+    </ul>
+  </article>
+
+</div>
+
+<div class="site-footer">
+  <div>&copy; 2026 Jafar Abbaszadeh Chekan. Last updated October 2026.</div>
+</div>
+
+</body>
+</html>
